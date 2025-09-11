@@ -7,7 +7,6 @@ from django.core.files.storage import default_storage
 from .models import Product
 from django.conf import settings
 
-# Set Stripe secret key
 
 
 @shared_task
