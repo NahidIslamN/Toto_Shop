@@ -170,14 +170,6 @@ CELERY_TASK_SERIALIZER = 'json'
 
 
 
-# Stripe API Key (Set your own secret key here)
-STRIPE_TEST_SECRET_KEY = 'sk_test_5your stripe api key'
-STRIPE_TEST_PUBLIC_KEY = 'pk_test_your key'
-
-
-
-
-
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'  # e.g., 'smtp.example.com'
