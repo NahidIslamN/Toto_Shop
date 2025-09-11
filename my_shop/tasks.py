@@ -8,7 +8,7 @@ from .models import Product
 from django.conf import settings
 
 # Set Stripe secret key
-stripe.api_key = 'sk_test_51RPSNiRqXCDX3CQX2hPdkFz3ei40SaviEDe3xV9Xv3pYy0tXdkOw3WB4feDdxvWWMrnVi0eVWvsUc32LEYRzLWSL00h6zXgKVu'
+stripe.api_key = 'sk_test_your stripe sk'
 
 @shared_task
 def create_stripe_product_and_upload_image(product_id, image_path):

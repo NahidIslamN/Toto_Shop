@@ -171,8 +171,8 @@ CELERY_TASK_SERIALIZER = 'json'
 
 
 # Stripe API Key (Set your own secret key here)
-STRIPE_TEST_SECRET_KEY = 'sk_test_51RPSNiRqXCDX3CQX2hPdkFz3ei40SaviEDe3xV9Xv3pYy0tXdkOw3WB4feDdxvWWMrnVi0eVWvsUc32LEYRzLWSL00h6zXgKVu'
-STRIPE_TEST_PUBLIC_KEY = 'pk_test_51RPSNiRqXCDX3CQXUfvq7jTnBemRFn5Teg8eCtYdLxGQduBMjBOajlcaLj3CI0vAPY2CkhD2ju3GJZ5SC2mk2aTz00DRwNoVWl'
+STRIPE_TEST_SECRET_KEY = 'sk_test_5your stripe api key'
+STRIPE_TEST_PUBLIC_KEY = 'pk_test_your key'
 
 
 
@@ -184,5 +184,5 @@ EMAIL_HOST = 'smtp.gmail.com'  # e.g., 'smtp.example.com'
 EMAIL_PORT = 587  # Port for SMTP (usually 587 for TLS)
 EMAIL_USE_TLS = True  # Whether to use TLS encryption
 EMAIL_HOST_USER = 'nahidcse600795@gmail.com'  # Your email address
-EMAIL_HOST_PASSWORD = "wxwipgukhukytijy"  # Your email password or app password if using Gmail
+EMAIL_HOST_PASSWORD = "paass"  # Your email password or app password if using Gmail
 DEFAULT_FROM_EMAIL = 'nahidcse600795@gmail.com'  # Default sender email address
