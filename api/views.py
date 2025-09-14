@@ -13,7 +13,7 @@ from rest_framework.permissions import IsAuthenticated
 from django.contrib.auth.hashers import check_password
 from .tasks import sent_email_to
 # importing twilio
-
+from twilio.rest import Client
 
 # Create your views here.
 
@@ -160,7 +160,32 @@ class Verify_User_ForgetPassword(APIView):
 
 
 class Sent_varification_code_to_phone(APIView):
-    pass
+    def get(self, request, username):
+        try:
+            user = CustomUser.objects.get(username = username)
+            to_number = user.phone
+            account_sid = 'ACxxxxxxxxxx'
+            auth_token = 'your access token'
+            otp = random.randint(111111,999999)
+            client = Client(account_sid, auth_token)
+            message = client.messages.create(
+                              from_='MG8byour sender idee',
+                              body =f'Your totoshop varification code is : {otp}',
+                              to ='+8801576500995'
+                          )
+            print(message)
+            user.otp = otp
+            user.save()
+
+            return Response({ "success": True, "message": "Sms Sent to your Twillio phone!", "data": {
+                "url":"jkfjfjfjfj"
+            } }, status=status.HTTP_200_OK)
+            
+        except CustomUser.DoesNotExist:
+            return Response({ "success": False, "message": "user data not found!", "data": None }, status=status.HTTP_400_BAD_REQUEST)
+   
+
+
 
 
 class Verify_User_Phonenumber(APIView):

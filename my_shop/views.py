@@ -7,7 +7,7 @@ from .serializers import *
 from .tasks import *
 from notifications.tasks import sent_notification_to_user_about_order
 import stripe
-
+stripe.api_key = 'sk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
 import os
 
 
