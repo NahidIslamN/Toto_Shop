@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import SignupView, Verify_Email_Signup, LoginView, ChangePassword, FogetPasswordView, Verify_User_ForgetPassword
+from .views import *
 
 urlpatterns = [
     path("signup/", SignupView.as_view()),
@@ -7,7 +7,8 @@ urlpatterns = [
     path("login/", LoginView.as_view()),
     path("changepassword/", ChangePassword.as_view(),),
     path("forgetpassword/", FogetPasswordView.as_view(),),
-    path("vefiry_for_forget/<str:username>/", Verify_User_ForgetPassword.as_view())
+    path("vefiry_for_forget/<str:username>/", Verify_User_ForgetPassword.as_view()),
+    path("verify_your_phone/<str:username>/", Sent_varification_code_to_phone.as_view()),
     
 
 ]

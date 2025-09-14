@@ -1,4 +1,5 @@
 from rest_framework.serializers import ModelSerializer
+from rest_framework import serializers
 from .models import Product, OrderItem
 
 
@@ -28,3 +29,9 @@ class OrderDataViewOnlySerializer(ModelSerializer):
         model = OrderItem
         fields = "__all__"
         depth = 1
+
+
+class OrderCreateSerializer(serializers.Serializer):
+    products = serializers.IntegerField()
+    quantity = serializers.IntegerField()
+

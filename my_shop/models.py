@@ -36,5 +36,5 @@ class OrderItem(models.Model):
     checkout_url = models.URLField(null=True, blank=True)
         
     def __str__(self):
-        return f"Order {self.products.product_name} - {self.customer.username}"
+        return f"Order - {self.customer.username}" 
 

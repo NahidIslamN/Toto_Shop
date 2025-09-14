@@ -9,6 +9,9 @@ class NotificationConsumer(AsyncConsumer):
         self.room_name = self.scope['url_route']['kwargs']['username']
         self.room_group_name = f"notification_{self.room_name}"
         self.user = self.scope.get("user")
+      
+
+
 
         # Add this channel to the group
         await self.channel_layer.group_add(

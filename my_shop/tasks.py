@@ -1,13 +1,15 @@
 
 from celery import shared_task
 from django.core.exceptions import ObjectDoesNotExist
-import stripe
+
 
 from django.core.files.storage import default_storage
 from .models import Product
 from django.conf import settings
 
-
+# Set Stripe secret key
+import stripe
+stripe.api_key = 'sk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
 
 @shared_task
 def create_stripe_product_and_upload_image(product_id, image_path):
@@ -80,6 +82,8 @@ def update_stripe_product_and_price(product_id, image_path=None):
         # Update the product's default_price to the new price
         stripe.Product.modify(
             stripe_product_id,
+            name=product.product_name,
+            description=product.description,
             default_price=new_price.id  # Set the new price as the default price
         )
 
@@ -102,19 +106,3 @@ def update_stripe_product_and_price(product_id, image_path=None):
 
 
 
-# @shared_task
-# def delete_stripe_product_and_price(product_id):        
-#     try:
-#         # Fetch the product instance from the database
-#         product = Product.objects.get(id=product_id)
-#         # Check if the product has an associated Stripe product ID
-#         stripe_product_id = product.stripe_product_id
-
-
-#         stripe.Product.delete(stripe_product_id)
-        
-        
-#     except ObjectDoesNotExist:
-#         return f"Error: Product with ID {product_id} not found in the database."
-#     except Exception as e:
-#         return f"Error deleting Stripe product and price for Product {product_id}: {str(e)}"
