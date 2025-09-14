@@ -168,21 +168,3 @@ CELERY_BROKER_URL = 'redis://localhost:6379/0'  # Example using Redis
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 
-
-
-# Stripe API Key (Set your own secret key here)
-STRIPE_TEST_SECRET_KEY = 'sk_test_xxxxxxxxxxxxxxxxxxxxxxx'
-STRIPE_TEST_PUBLIC_KEY = 'pk_test_xxxxxxxxxxxxxxxxxxxxxxx'
-
-STRIPE_WEBHOOK_SECRET = 'whsec_xxxxxxxxxxxxxxxxxxxxxxxxxx'
-
-
-
-
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'  # e.g., 'smtp.example.com'
-EMAIL_PORT = 587  # Port for SMTP (usually 587 for TLS)
-EMAIL_USE_TLS = True  # Whether to use TLS encryption
-EMAIL_HOST_USER = 'xxxxxxxxxxxxxxxxxx'  # Your email address
-EMAIL_HOST_PASSWORD = "xxxxxxxxxxxxxxxxx"  # Your email password or app password if using Gmail
-DEFAULT_FROM_EMAIL = 'xxxxxxxxxxxxxxxxxx'  # Default sender email address
