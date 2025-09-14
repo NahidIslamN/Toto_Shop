@@ -1,0 +1,3 @@
+echo "*.pyc" >> .gitignore
+git rm --cached -r api/__pycache__/
+
